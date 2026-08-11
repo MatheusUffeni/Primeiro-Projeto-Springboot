@@ -1,0 +1,17 @@
+### Inserir Produtos
+POST http://localhost:8080/api/produtos
+Content-Type: application/json
+
+{
+  "nome": "tomate",
+  "preco": 9.90
+}
+
+### Get All Product - Procura todos produtos
+GET http://localhost:8080/api/produtos
+
+### Get Product By Id - Procura produto pelo ID
+GET http://localhost:8080/api/produtos/1
+
+### Deletando produto pelo ID
+DELETE http://localhost:8080/api/produtos/4
