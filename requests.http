@@ -1,17 +1,50 @@
 ### Inserir Produtos
 POST http://localhost:8080/api/produtos
-Content-Type: application/json
+Content-Type: application/
+Authorization: Bearer {{authToken}}
 
 {
   "nome": "tomate",
-  "preco": 9.90
+  "preco": 100
 }
+
 
 ### Get All Product - Procura todos produtos
 GET http://localhost:8080/api/produtos
+Authorization: Bearer {{authToken}}
 
 ### Get Product By Id - Procura produto pelo ID
 GET http://localhost:8080/api/produtos/1
+Authorization: Bearer {{authToken}}
 
 ### Deletando produto pelo ID
 DELETE http://localhost:8080/api/produtos/4
+Authorization: Bearer {{authToken}}
+
+### Criar usuário
+# @no-cookie-jar
+POST http://localhost:8080/auth/register
+Content-Type: application/json
+
+  {
+    "username": "teste",
+    "password": "123"
+  }
+
+
+### Login e captura o token
+POST http://localhost:8080/auth/login
+Content-Type: application/json
+
+{
+  "username": "teste",
+  "password": "123"
+}
+
+> {%
+    client.global.set("authToken", response.body.token);
+%}
+
+### Usa o token em rota protegida
+GET http://localhost:8080/api/produtos
+Authorization: Bearer {{authToken}}

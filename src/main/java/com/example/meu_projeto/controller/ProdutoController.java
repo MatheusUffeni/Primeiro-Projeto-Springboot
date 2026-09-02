@@ -7,12 +7,14 @@ import com.example.meu_projeto.model.Produto;
 import com.example.meu_projeto.service.ProdutoService;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 
@@ -20,10 +22,10 @@ import org.springframework.web.bind.annotation.RequestBody;
 @RestController
 @RequestMapping("/api/produtos")
 public class ProdutoController {
-    
+
     private final ProdutoService produtoService;
 
-    public ProdutoController(ProdutoService produtoService){
+    public ProdutoController(ProdutoService produtoService) {
         this.produtoService = produtoService;
     }
 
@@ -31,11 +33,11 @@ public class ProdutoController {
     public List<Produto> listarProdutos() {
         return produtoService.listarProdutos();
     }
-    
+
     @GetMapping("/{id}")
     public ResponseEntity<?> buscarProduto(@PathVariable Long id) {
-            Produto produto = produtoService.buscarPorId(id);
-            return ResponseEntity.ok(produto);
+        Produto produto = produtoService.buscarPorId(id);
+        return ResponseEntity.ok(produto);
     }
 
     @PostMapping
@@ -48,7 +50,11 @@ public class ProdutoController {
         produtoService.deletarProduto(id);
         return ResponseEntity.noContent().build();
     }
-     
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Produto> alterarNome(@PathVariable Long id, @RequestBody Map<String, String> request) {
+        return ResponseEntity.ok(produtoService.alterarNome(id, request.get("nome")));
+    }
 }
     
     
